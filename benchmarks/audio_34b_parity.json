@@ -1,0 +1,47 @@
+{
+  "audio": "examples/audios/choice.wav",
+  "mel": {
+    "max_abs": 2.467632293701172e-05,
+    "mean_abs": 1.6638077795505522e-08,
+    "cosine": 0.9999999999999084
+  },
+  "bf16": {
+    "audio_encoder": {
+      "max_abs": 0.5,
+      "mean_abs": 0.007603172532762983,
+      "cosine": 0.9900381623169964
+    },
+    "audio_adaptor": {
+      "max_abs": 1.375,
+      "mean_abs": 0.007545305318199098,
+      "cosine": 0.9996479431231101
+    },
+    "choice_logits": {
+      "max_abs": 0.0078125,
+      "mean_abs": 0.00176239013671875,
+      "cosine": 0.9999641664267398
+    },
+    "noul_logits": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0
+    },
+    "score_logits": {
+      "max_abs": 0.00390625,
+      "mean_abs": 0.0014404296875,
+      "cosine": 0.999969355270426
+    }
+  },
+  "fp32": {
+    "audio_encoder": {
+      "max_abs": 0.0026085376739501953,
+      "mean_abs": 8.544850459053067e-05,
+      "cosine": 0.9999990104416374
+    },
+    "audio_adaptor": {
+      "max_abs": 0.012014389038085938,
+      "mean_abs": 9.8029236854984e-05,
+      "cosine": 0.9999999561650843
+    }
+  }
+}

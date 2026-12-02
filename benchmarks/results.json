@@ -1,0 +1,752 @@
+{
+  "hardware": {
+    "chip": "Apple M3 Max",
+    "memory_gib": 128
+  },
+  "thermal_before": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "runs": {
+    "tiny_pytorch_cpu": {
+      "backend": "pytorch_cpu",
+      "model_path": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+      "cold_load_s": 0.838,
+      "latencies": {
+        "choice": {
+          "n": 2,
+          "median_ms": 10525.773,
+          "mean_ms": 10525.773,
+          "min_ms": 10494.321,
+          "max_ms": 10557.225
+        },
+        "noul": {
+          "n": 2,
+          "median_ms": 13193.432,
+          "mean_ms": 13193.432,
+          "min_ms": 13162.834,
+          "max_ms": 13224.03
+        },
+        "score": {
+          "n": 2,
+          "median_ms": 19402.485,
+          "mean_ms": 19402.485,
+          "min_ms": 19344.772,
+          "max_ms": 19460.198
+        },
+        "streaming_vad": {
+          "n": 2,
+          "median_ms": 7534.311,
+          "mean_ms": 7534.311,
+          "min_ms": 7514.265,
+          "max_ms": 7554.357
+        }
+      },
+      "phys_footprint_gib": 0.582,
+      "ru_maxrss_gib": 2.166
+    },
+    "tiny_pytorch_mps": {
+      "backend": "pytorch_mps",
+      "model_path": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+      "cold_load_s": 1.269,
+      "latencies": {
+        "choice": {
+          "n": 5,
+          "median_ms": 296.863,
+          "mean_ms": 296.756,
+          "min_ms": 273.635,
+          "max_ms": 321.043
+        },
+        "noul": {
+          "n": 5,
+          "median_ms": 380.132,
+          "mean_ms": 409.529,
+          "min_ms": 369.872,
+          "max_ms": 464.025
+        },
+        "score": {
+          "n": 5,
+          "median_ms": 377.253,
+          "mean_ms": 375.421,
+          "min_ms": 337.852,
+          "max_ms": 424.852
+        },
+        "streaming_vad": {
+          "n": 5,
+          "median_ms": 412.316,
+          "mean_ms": 430.607,
+          "min_ms": 383.159,
+          "max_ms": 501.957
+        }
+      },
+      "phys_footprint_gib": 3.388,
+      "ru_maxrss_gib": 1.202
+    },
+    "tiny_mlx_bf16": {
+      "backend": "mlx",
+      "model_path": "converted/Jev-Tiny-bf16",
+      "checkpoint_disk_gib": 1.755,
+      "cold_load_s": 0.647,
+      "latencies": {
+        "choice": {
+          "n": 7,
+          "median_ms": 94.87,
+          "mean_ms": 117.918,
+          "min_ms": 52.613,
+          "max_ms": 279.769
+        },
+        "noul": {
+          "n": 7,
+          "median_ms": 83.208,
+          "mean_ms": 85.447,
+          "min_ms": 79.498,
+          "max_ms": 100.745
+        },
+        "score": {
+          "n": 7,
+          "median_ms": 124.782,
+          "mean_ms": 125.906,
+          "min_ms": 117.673,
+          "max_ms": 147.574
+        },
+        "streaming_vad": {
+          "n": 7,
+          "median_ms": 109.436,
+          "mean_ms": 103.004,
+          "min_ms": 58.261,
+          "max_ms": 143.81
+        },
+        "streaming_session_per_chunk_160ms": {
+          "n": 10,
+          "median_ms": 29.095,
+          "mean_ms": 30.166,
+          "min_ms": 25.48,
+          "max_ms": 39.918
+        }
+      },
+      "mlx_peak_memory_gib": 2.018,
+      "phys_footprint_gib": 3.348,
+      "ru_maxrss_gib": 2.063,
+      "sample_outputs": {
+        "choice": {
+          "instrument_family": {
+            "type": "choice",
+            "choice": "bass",
+            "probabilities": {
+              "bass": 0.9983697533607483,
+              "brass": 2.6645730031304993e-05,
+              "flute": 1.0765853403427172e-05,
+              "guitar": 0.0008755190065130591,
+              "keyboard": 0.00037655586493201554,
+              "mallet": 0.00011103829456260428,
+              "organ": 6.099267557146959e-05,
+              "reed": 3.3683365472825244e-05,
+              "string": 0.00011883624392794445,
+              "vocal": 1.6415964637417346e-05
+            }
+          }
+        },
+        "noul": {
+          "same_speaker": {
+            "type": "noul",
+            "noul": 0.9970189929008484
+          }
+        },
+        "score": {
+          "speech_quality": {
+            "type": "score",
+            "score": 3.1453756392002106,
+            "legend": {
+              "0": "Very poor (1)",
+              "1": "Poor (2)",
+              "2": "Fair (3)",
+              "3": "Good (4)",
+              "4": "Excellent (5)"
+            },
+            "probabilities": {
+              "0": 0.011106528341770172,
+              "1": 0.07954183220863342,
+              "2": 0.09899139404296875,
+              "3": 0.3735896348953247,
+              "4": 0.4367705285549164
+            },
+            "mapped_score": 4.145375557243824,
+            "score_mapping": {
+              "values": {
+                "0": 1,
+                "1": 2,
+                "2": 3,
+                "3": 4,
+                "4": 5
+              },
+              "formula": "mapped_score = sum(probabilities[i] * values[i])"
+            }
+          }
+        },
+        "streaming_vad": {
+          "steps": 22,
+          "last_step": {
+            "step": 22,
+            "end_sample": 56080,
+            "time_seconds": 3.505,
+            "response": {
+              "model": "qwen-audio-3.1-jev-tiny",
+              "answers": {
+                "vad": {
+                  "type": "noul",
+                  "noul": 0.9896718263626099
+                }
+              }
+            },
+            "padded_samples": 240
+          }
+        }
+      }
+    },
+    "tiny_mlx_8bit": {
+      "backend": "mlx",
+      "model_path": "converted/Jev-Tiny-8bit",
+      "checkpoint_disk_gib": 1.321,
+      "cold_load_s": 0.759,
+      "latencies": {
+        "choice": {
+          "n": 7,
+          "median_ms": 88.531,
+          "mean_ms": 114.344,
+          "min_ms": 80.51,
+          "max_ms": 201.433
+        },
+        "noul": {
+          "n": 7,
+          "median_ms": 127.032,
+          "mean_ms": 127.83,
+          "min_ms": 81.209,
+          "max_ms": 200.583
+        },
+        "score": {
+          "n": 7,
+          "median_ms": 137.038,
+          "mean_ms": 138.491,
+          "min_ms": 132.732,
+          "max_ms": 149.144
+        },
+        "streaming_vad": {
+          "n": 7,
+          "median_ms": 93.719,
+          "mean_ms": 96.143,
+          "min_ms": 61.287,
+          "max_ms": 131.515
+        },
+        "streaming_session_per_chunk_160ms": {
+          "n": 10,
+          "median_ms": 13.102,
+          "mean_ms": 13.52,
+          "min_ms": 12.328,
+          "max_ms": 15.573
+        }
+      },
+      "mlx_peak_memory_gib": 1.567,
+      "phys_footprint_gib": 2.841,
+      "ru_maxrss_gib": 1.63,
+      "sample_outputs": {
+        "choice": {
+          "instrument_family": {
+            "type": "choice",
+            "choice": "bass",
+            "probabilities": {
+              "bass": 0.9985405206680298,
+              "brass": 2.2795200493419543e-05,
+              "flute": 9.355136171507183e-06,
+              "guitar": 0.000766760902479291,
+              "keyboard": 0.0003538021119311452,
+              "mallet": 9.834329830482602e-05,
+              "organ": 5.2587991376640275e-05,
+              "reed": 2.9963735869387165e-05,
+              "string": 0.00011211977835046127,
+              "vocal": 1.3825995665683877e-05
+            }
+          }
+        },
+        "noul": {
+          "same_speaker": {
+            "type": "noul",
+            "noul": 0.9976032972335815
+          }
+        },
+        "score": {
+          "speech_quality": {
+            "type": "score",
+            "score": 3.1818912997841835,
+            "legend": {
+              "0": "Very poor (1)",
+              "1": "Poor (2)",
+              "2": "Fair (3)",
+              "3": "Good (4)",
+              "4": "Excellent (5)"
+            },
+            "probabilities": {
+              "0": 0.009191075339913368,
+              "1": 0.07229339331388474,
+              "2": 0.09577318280935287,
+              "3": 0.37291771173477173,
+              "4": 0.44982460141181946
+            },
+            "mapped_score": 4.181891264393926,
+            "score_mapping": {
+              "values": {
+                "0": 1,
+                "1": 2,
+                "2": 3,
+                "3": 4,
+                "4": 5
+              },
+              "formula": "mapped_score = sum(probabilities[i] * values[i])"
+            }
+          }
+        },
+        "streaming_vad": {
+          "steps": 22,
+          "last_step": {
+            "step": 22,
+            "end_sample": 56080,
+            "time_seconds": 3.505,
+            "response": {
+              "model": "qwen-audio-3.1-jev-tiny",
+              "answers": {
+                "vad": {
+                  "type": "noul",
+                  "noul": 0.9744347929954529
+                }
+              }
+            },
+            "padded_samples": 240
+          }
+        }
+      }
+    },
+    "jev_34b_mlx_4bit": {
+      "backend": "mlx",
+      "model_path": "converted/Jev-34.8B-4bit",
+      "checkpoint_disk_gib": 19.91,
+      "cold_load_s": 1.693,
+      "latencies": {
+        "choice": {
+          "n": 3,
+          "median_ms": 998.308,
+          "mean_ms": 1034.22,
+          "min_ms": 961.433,
+          "max_ms": 1142.92
+        },
+        "noul": {
+          "n": 3,
+          "median_ms": 1288.951,
+          "mean_ms": 1352.937,
+          "min_ms": 1166.96,
+          "max_ms": 1602.901
+        },
+        "score": {
+          "n": 3,
+          "median_ms": 1512.971,
+          "mean_ms": 1492.617,
+          "min_ms": 1367.843,
+          "max_ms": 1597.035
+        }
+      },
+      "mlx_peak_memory_gib": 20.374,
+      "phys_footprint_gib": 22.105,
+      "ru_maxrss_gib": 20.234,
+      "sample_outputs": {
+        "choice": {
+          "instrument_family": {
+            "type": "choice",
+            "choice": "bass",
+            "probabilities": {
+              "bass": 0.9990884065628052,
+              "brass": 4.571431054500863e-05,
+              "flute": 4.847290620091371e-05,
+              "guitar": 0.00012770907778758556,
+              "keyboard": 0.00010926202230621129,
+              "mallet": 0.00031732014031149447,
+              "organ": 7.685668970225379e-05,
+              "reed": 7.333717803703621e-05,
+              "string": 7.319406722672284e-05,
+              "vocal": 3.971728074247949e-05
+            }
+          }
+        },
+        "noul": {
+          "same_speaker": {
+            "type": "noul",
+            "noul": 0.997285008430481
+          }
+        },
+        "score": {
+          "speech_quality": {
+            "type": "score",
+            "score": 3.794575460255146,
+            "legend": {
+              "0": "Very poor (1)",
+              "1": "Poor (2)",
+              "2": "Fair (3)",
+              "3": "Good (4)",
+              "4": "Excellent (5)"
+            },
+            "probabilities": {
+              "0": 7.01651515555568e-05,
+              "1": 0.01563241332769394,
+              "2": 0.0341443233191967,
+              "3": 0.0899583175778389,
+              "4": 0.8601948618888855
+            },
+            "mapped_score": 4.794575541520317,
+            "score_mapping": {
+              "values": {
+                "0": 1,
+                "1": 2,
+                "2": 3,
+                "3": 4,
+                "4": 5
+              },
+              "formula": "mapped_score = sum(probabilities[i] * values[i])"
+            }
+          }
+        }
+      }
+    }
+  },
+  "parity": {
+    "tiny_mlx_bf16_vs_pt_mps_bf16": {
+      "choice": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 2.467632293701172e-05,
+          "mean_abs": 1.6638077795505522e-08,
+          "cosine": 0.9999999999999084
+        },
+        "audio_embed0": {
+          "max_abs": 0.001953125,
+          "mean_abs": 0.0002725541440304369,
+          "cosine": 0.9999544511609427
+        },
+        "decision_state": {
+          "max_abs": 0.203125,
+          "mean_abs": 0.034513652324676514,
+          "cosine": 0.9995961320586333
+        },
+        "choice_logits": {
+          "max_abs": 0.2421875,
+          "mean_abs": 0.0288238525390625,
+          "cosine": 0.9996275743529278
+        },
+        "noul_logits": {
+          "max_abs": 0.078125,
+          "mean_abs": 0.078125,
+          "cosine": 1.0
+        },
+        "score_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.02060546875,
+          "cosine": 0.9999658599048219
+        },
+        "task_prob_max_abs": 0.0002867579460144043
+      },
+      "noul": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 3.349781036376953e-05,
+          "mean_abs": 2.0479783415794373e-07,
+          "cosine": 0.9999999999988501
+        },
+        "audio_embed0": {
+          "max_abs": 0.001953125,
+          "mean_abs": 0.00025771398742852563,
+          "cosine": 0.9999623804092547
+        },
+        "decision_state": {
+          "max_abs": 0.09375,
+          "mean_abs": 0.014793679118156433,
+          "cosine": 0.9998896399013925
+        },
+        "choice_logits": {
+          "max_abs": 0.0390625,
+          "mean_abs": 0.0103302001953125,
+          "cosine": 0.9999509168038423
+        },
+        "noul_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.0625,
+          "cosine": 1.0
+        },
+        "score_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.017919921875,
+          "cosine": 0.9999841775929549
+        },
+        "task_prob_max_abs": 0.00019168853759765625
+      },
+      "score": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 0.00012552738189697266,
+          "mean_abs": 5.182954643307061e-07,
+          "cosine": 0.9999999999924333
+        },
+        "audio_embed0": {
+          "max_abs": 0.00390625,
+          "mean_abs": 0.00026105528935385,
+          "cosine": 0.9999578723098189
+        },
+        "decision_state": {
+          "max_abs": 0.25,
+          "mean_abs": 0.03038199245929718,
+          "cosine": 0.9996436474772836
+        },
+        "choice_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.02082383632659912,
+          "cosine": 0.9996923439719916
+        },
+        "noul_logits": {
+          "max_abs": 0.061767578125,
+          "mean_abs": 0.061767578125,
+          "cosine": -1.0
+        },
+        "score_logits": {
+          "max_abs": 0.125,
+          "mean_abs": 0.04453125,
+          "cosine": 0.9999685506369135
+        },
+        "task_prob_max_abs": 0.010911256074905396
+      },
+      "streaming_vad": {
+        "input_ids_exact": true,
+        "decision_state": {
+          "max_abs": 4.0625,
+          "mean_abs": 0.5187566398896954,
+          "cosine": 0.9884514737746674
+        },
+        "noul_logits": {
+          "max_abs": 0.875,
+          "mean_abs": 0.2813387784090909,
+          "cosine": 0.9992413852931339
+        },
+        "score_logits": {
+          "max_abs": 1.595703125,
+          "mean_abs": 0.4763605291193182,
+          "cosine": 0.9969730889798042
+        },
+        "task_prob_max_abs": 0.053323015570640564,
+        "task_prob_mean_abs": 0.005487644579261541
+      },
+      "streaming_snr": {
+        "input_ids_exact": true,
+        "decision_state": {
+          "max_abs": 3.95751953125,
+          "mean_abs": 0.5094873662782858,
+          "cosine": 0.9904432191702557
+        },
+        "noul_logits": {
+          "max_abs": 1.3046875,
+          "mean_abs": 0.3363120719178082,
+          "cosine": 0.9982150120950368
+        },
+        "score_logits": {
+          "max_abs": 2.875,
+          "mean_abs": 0.41583944869368045,
+          "cosine": 0.9972120162986532
+        },
+        "task_prob_max_abs": 0.7010112404823303,
+        "task_prob_mean_abs": 0.014750934205949306
+      }
+    },
+    "tiny_mlx_8bit_vs_pt_mps_bf16": {
+      "choice": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 2.467632293701172e-05,
+          "mean_abs": 1.6638077795505522e-08,
+          "cosine": 0.9999999999999084
+        },
+        "audio_embed0": {
+          "max_abs": 0.001953125,
+          "mean_abs": 0.0002725541440304369,
+          "cosine": 0.9999544511609427
+        },
+        "decision_state": {
+          "max_abs": 0.1875,
+          "mean_abs": 0.038903580978512764,
+          "cosine": 0.9995369872715427
+        },
+        "choice_logits": {
+          "max_abs": 0.25,
+          "mean_abs": 0.028217315673828125,
+          "cosine": 0.9996639445003936
+        },
+        "noul_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.0625,
+          "cosine": 1.0
+        },
+        "score_logits": {
+          "max_abs": 0.0625,
+          "mean_abs": 0.0212890625,
+          "cosine": 0.999969310512167
+        },
+        "task_prob_max_abs": 0.00045752525329589844
+      },
+      "noul": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 3.349781036376953e-05,
+          "mean_abs": 2.0479783415794373e-07,
+          "cosine": 0.9999999999988501
+        },
+        "audio_embed0": {
+          "max_abs": 0.001953125,
+          "mean_abs": 0.00025771398742852563,
+          "cosine": 0.9999623804092547
+        },
+        "decision_state": {
+          "max_abs": 0.28125,
+          "mean_abs": 0.040170565247535706,
+          "cosine": 0.9993427888557453
+        },
+        "choice_logits": {
+          "max_abs": 0.1875,
+          "mean_abs": 0.0291748046875,
+          "cosine": 0.9997181104391449
+        },
+        "noul_logits": {
+          "max_abs": 0.28125,
+          "mean_abs": 0.28125,
+          "cosine": 1.0
+        },
+        "score_logits": {
+          "max_abs": 0.125,
+          "mean_abs": 0.047607421875,
+          "cosine": 0.9999432323679808
+        },
+        "task_prob_max_abs": 0.0007759928703308105
+      },
+      "score": {
+        "input_ids_exact": true,
+        "mel0": {
+          "max_abs": 0.00012552738189697266,
+          "mean_abs": 5.182954643307061e-07,
+          "cosine": 0.9999999999924333
+        },
+        "audio_embed0": {
+          "max_abs": 0.00390625,
+          "mean_abs": 0.00026105528935385,
+          "cosine": 0.9999578723098189
+        },
+        "decision_state": {
+          "max_abs": 0.2255859375,
+          "mean_abs": 0.044983312487602234,
+          "cosine": 0.9992573003039293
+        },
+        "choice_logits": {
+          "max_abs": 0.0859375,
+          "mean_abs": 0.027593016624450684,
+          "cosine": 0.9994749038592529
+        },
+        "noul_logits": {
+          "max_abs": 0.164306640625,
+          "mean_abs": 0.164306640625,
+          "cosine": -1.0
+        },
+        "score_logits": {
+          "max_abs": 0.1875,
+          "mean_abs": 0.08671875,
+          "cosine": 0.9998413406984058
+        },
+        "task_prob_max_abs": 0.010239332914352417
+      },
+      "streaming_vad": {
+        "input_ids_exact": true,
+        "decision_state": {
+          "max_abs": 5.234375,
+          "mean_abs": 0.7283017333935607,
+          "cosine": 0.9772538542743974
+        },
+        "noul_logits": {
+          "max_abs": 1.125,
+          "mean_abs": 0.36332563920454547,
+          "cosine": 0.9981126943745448
+        },
+        "score_logits": {
+          "max_abs": 2.5,
+          "mean_abs": 0.6107832475142045,
+          "cosine": 0.9951197385142742
+        },
+        "task_prob_max_abs": 0.1411682367324829,
+        "task_prob_mean_abs": 0.009401299990713596
+      },
+      "streaming_snr": {
+        "input_ids_exact": true,
+        "decision_state": {
+          "max_abs": 4.671875,
+          "mean_abs": 0.6894751990800851,
+          "cosine": 0.9828498286250728
+        },
+        "noul_logits": {
+          "max_abs": 1.1484375,
+          "mean_abs": 0.4328446061643836,
+          "cosine": 0.9973446937891363
+        },
+        "score_logits": {
+          "max_abs": 2.572265625,
+          "mean_abs": 0.496619655661387,
+          "cosine": 0.9963418452874488
+        },
+        "task_prob_max_abs": 0.5560291409492493,
+        "task_prob_mean_abs": 0.012216225266456604
+      }
+    },
+    "audio_encoder_34b_vs_pt": {
+      "audio": "examples/audios/choice.wav",
+      "mel": {
+        "max_abs": 2.467632293701172e-05,
+        "mean_abs": 1.6638077795505522e-08,
+        "cosine": 0.9999999999999084
+      },
+      "bf16": {
+        "audio_encoder": {
+          "max_abs": 0.5,
+          "mean_abs": 0.007603172532762983,
+          "cosine": 0.9900381623169964
+        },
+        "audio_adaptor": {
+          "max_abs": 1.375,
+          "mean_abs": 0.007545305318199098,
+          "cosine": 0.9996479431231101
+        },
+        "choice_logits": {
+          "max_abs": 0.0078125,
+          "mean_abs": 0.00176239013671875,
+          "cosine": 0.9999641664267398
+        },
+        "noul_logits": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "cosine": 1.0
+        },
+        "score_logits": {
+          "max_abs": 0.00390625,
+          "mean_abs": 0.0014404296875,
+          "cosine": 0.999969355270426
+        }
+      },
+      "fp32": {
+        "audio_encoder": {
+          "max_abs": 0.0026085376739501953,
+          "mean_abs": 8.544850459053067e-05,
+          "cosine": 0.9999990104416374
+        },
+        "audio_adaptor": {
+          "max_abs": 0.012014389038085938,
+          "mean_abs": 9.8029236854984e-05,
+          "cosine": 0.9999999561650843
+        }
+      }
+    }
+  },
+  "thermal_after": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlx-qwen-audio-jev"
+version = "0.1.0"
+description = "Pure Apple Silicon MLX port of Qwen-Audio-3.1-Jev (34.8B MoE) and Qwen-Audio-3.1-Jev-Tiny (927M streaming)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "CC-BY-NC-SA-4.0 (weights) / MIT (code)" }
+dependencies = [
+    "mlx>=0.22.0",
+    "numpy>=1.26.0",
+    "safetensors>=0.4.0",
+    "tokenizers>=0.20.0",
+    "huggingface-hub>=0.25.0",
+    "soundfile>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+parity = [
+    "torch",
+    "torchaudio",
+    "transformers>=5.3.0",
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+mlx-qwen-audio-jev = "mlx_qwen_audio_jev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mlx_qwen_audio_jev*"]
